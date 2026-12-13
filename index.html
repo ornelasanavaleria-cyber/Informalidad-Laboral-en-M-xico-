@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informalidad laboral en México · Ana Valeria Ornelas Cruces</title>
+<meta name="description" content="Informalidad laboral en México con datos de la ENOE del INEGI: población objetivo, justificación, tamaño de muestra, cuestionario y Teorema de Bayes.">
+<meta property="og:title" content="Informalidad laboral en México">
+<meta property="og:description" content="Población objetivo, muestreo, cuestionario y Teorema de Bayes con datos de la ENOE (INEGI).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Ccircle cx='10' cy='6' r='5' fill='%23E6B6CE'/%3E%3Cpath d='M3 29V17a7 7 0 0 1 14 0v12z' fill='%23AADFC5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rosa:#E6B6CE;--avena:#E0D2A6;--vainilla:#DFEDC2;--pistacho:#B8D8A8;--menta:#AADFC5;
+  --rosa-d:#8A3F68;--menta-d:#2F7A5C;--pistacho-d:#4E7A3A;--avena-d:#6E5F2C;
+  --ink:#26332C;--ink-2:#4B5850;--line:rgba(38,51,44,.14);
+  --bg:#FBFCF6;--card:#FFFFFF;--r:18px;
+  --rosa-t:#F7E7EF;--avena-t:#F5EFDC;--vainilla-t:#F2F8E5;--pistacho-t:#EAF4E3;--menta-t:#E7F6EE;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;color:var(--ink);margin:0}
+h2{font-size:clamp(1.7rem,3.2vw,2.3rem)}
+h3{font-size:1.25rem;margin:2rem 0 .6rem}
+p{margin:0 0 1rem}
+a{color:var(--rosa-d);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+strong{font-weight:700}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:10px;z-index:100}
+.skip:focus{left:12px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(251,252,246,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:64px;max-width:1240px}
+.brand{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand svg{width:18px;height:26px}
+nav.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav.menu::-webkit-scrollbar{display:none}
+nav.menu a{font-size:.88rem;font-weight:600;color:var(--ink-2);text-decoration:none;padding:6px 9px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+nav.menu a:hover,nav.menu a.on{background:var(--menta);color:var(--ink)}
+section.sec{padding:84px 0}
+.alt-vainilla{background:var(--vainilla-t)}
+.alt-avena{background:var(--avena-t)}
+.alt-menta{background:var(--menta-t)}
+.alt-rosa{background:var(--rosa-t)}
+.alt-pistacho{background:var(--pistacho-t)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--menta-d);margin-bottom:10px}
+.eyebrow .dot{width:30px;height:30px;border-radius:50%;background:var(--menta);display:grid;place-items:center;color:var(--ink);font-family:"Fraunces",serif;font-size:.95rem;letter-spacing:0;text-transform:none}
+.sec-head{margin-bottom:28px;max-width:760px}
+.lead{font-size:1.12rem;color:var(--ink-2)}
+.hero{background:var(--vainilla);padding:48px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.6rem);letter-spacing:-.01em}
+.hero .sub{font-size:1.15rem;color:var(--ink-2);max-width:700px;margin:18px 0 10px}
+.hero .by{font-style:italic;color:var(--ink-2);margin-bottom:16px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:900px}
+.stat{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.75rem;font-weight:600;line-height:1.1}
+.stat > span{font-size:.86rem;color:var(--ink-2);line-height:1.35;display:block;margin-top:4px}
+.scene{display:block;width:100%;height:clamp(190px,22vw,290px);margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.def h3{margin:0 0 6px;font-size:1.12rem;display:flex;align-items:center;gap:10px}
+.def h3 i{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.def p{margin:0;color:var(--ink-2)}
+.cite{color:var(--ink-2);font-size:.92em;white-space:nowrap}
+figure{margin:28px 0}
+.fig{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center}
+.fig img{max-width:100%;height:auto;display:inline-block}
+.fig.chart img{max-width:400px;width:100%}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:34px;align-items:center;margin:8px 0 34px}
+.split .fig{margin:0}
+h3.sub-i{display:flex;align-items:center;gap:10px;margin-top:8px}
+h3.sub-i span{font-family:"Nunito Sans",sans-serif;font-size:.9rem;font-weight:700;background:var(--rosa);border-radius:999px;padding:2px 10px}
+blockquote{margin:0 0 1rem;padding:16px 20px;border-left:5px solid var(--rosa);background:#fff;border-radius:0 14px 14px 0;font-size:1.05rem}
+sup a{text-decoration:none;font-weight:700;font-size:.8em;padding:0 2px}
+.waffle-box{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:center;margin:30px 0}
+.waffle{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+.waffle svg{display:block;width:100%;height:auto}
+.waffle .pp{transition:fill .35s ease,transform .35s ease}
+.waffle-num b{display:block;font-family:"Fraunces",serif;font-size:3.4rem;line-height:1;color:var(--rosa-d)}
+.waffle-num > span{color:var(--ink-2);font-size:.95rem;line-height:1.4;display:block;margin-top:8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem;color:var(--ink-2);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:st}
+ol.steps>li{counter-increment:st;position:relative;padding-left:48px;margin-bottom:22px}
+ol.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--avena);display:grid;place-items:center;font-weight:700}
+.big-n{display:inline-flex;align-items:baseline;gap:10px;background:var(--menta);border-radius:16px;padding:10px 20px;margin:6px 0 18px}
+.big-n b{font-family:"Fraunces",serif;font-size:2.2rem;line-height:1}
+.eq{overflow-x:auto;overflow-y:hidden;padding:10px 4px;margin:4px 0}
+.eq .katex{display:block}
+math{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",math;font-size:1.22em}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.96rem}
+.tbl th{background:var(--rosa);text-align:left;padding:11px 14px;font-weight:700}
+.tbl td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:nth-child(even) td{background:#FCFDF9}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl td.q{font-weight:700;width:48px;text-align:center}
+.block-tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 9px;margin-bottom:4px}
+.note{font-size:.95rem;color:var(--ink-2)}
+.kicker{font-weight:700;margin:22px 0 6px;text-decoration:underline;text-decoration-color:var(--rosa);text-decoration-thickness:3px;text-underline-offset:4px;font-style:italic}
+.events{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}
+.events span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600}
+.mosaic-wrap{margin:26px 0 8px}
+.mosaic{display:flex;gap:6px;height:280px}
+.mcol{display:flex;flex-direction:column;gap:6px}
+.mcell{border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:700;font-size:.92rem;line-height:1.3;padding:6px;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.mcell small{font-weight:600;color:var(--ink-2);font-size:.8rem}
+.mcell.inf{background:var(--rosa)}
+.mcell.for{background:var(--menta)}
+.mlab{display:flex;gap:6px;margin-top:8px;font-weight:700;font-size:.9rem}
+.mlab div{text-align:center}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px 14px 56px;position:relative}
+.checks svg{position:absolute;left:16px;top:16px;width:26px;height:26px}
+.checks .ck{stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .7s ease .2s}
+.checks li.visible .ck{stroke-dashoffset:0}
+.refs p{padding-left:2.2em;text-indent:-2.2em;margin-bottom:14px;overflow-wrap:anywhere}
+.notes{font-size:.92rem;color:var(--ink-2);border-top:1px solid var(--line);margin-top:34px;padding-top:16px}
+.notes ol{padding-left:1.3em;margin:0}
+.notes li{margin-bottom:8px;overflow-wrap:anywhere}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.doc.featured{grid-column:1/-1;background:var(--rosa-t);border-color:var(--rosa)}
+.doc-top{display:flex;gap:14px;align-items:flex-start}
+.doc-ic{width:46px;height:56px;flex:none;border-radius:8px 16px 8px 8px;background:var(--rosa);display:grid;place-items:center;font-weight:700;font-size:.72rem;color:var(--ink)}
+.doc.inegi .doc-ic{background:var(--menta)}
+.doc-link{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px dashed var(--line);border-radius:var(--r);padding:14px 20px;font-size:.92rem}
+.doc h3{margin:0;font-size:1.08rem}
+.doc p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:.88rem;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--vainilla);color:var(--ink)}
+.btn.main{background:var(--menta-d);border-color:var(--menta-d);color:#fff}
+.btn.main:hover{background:#25634A;color:#fff}
+.viewer{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--menta-t);font-weight:700;font-size:.92rem}
+.viewer iframe{display:block;width:100%;height:78vh;min-height:520px;border:0}
+.viewer .mobile-hint{display:none;padding:10px 16px;font-size:.88rem;color:var(--ink-2)}
+footer{background:var(--ink);color:#EEF3EC;padding:38px 0;font-size:.92rem}
+footer a{color:var(--menta)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.visible{opacity:1;transform:none}
+.js .mcell{transform:scaleY(0)}
+.js .mosaic-wrap.visible .mcell{transform:scaleY(1)}
+.scene .walk{transform:translateX(var(--x,0px));animation:walk-x var(--dur,24s) linear infinite;animation-delay:var(--delay,0s)}
+.scene .walk.rev{animation-name:walk-rev}
+.scene .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
+.waffle .pp{transform-box:fill-box;transform-origin:50% 100%}
+.waffle .pp.on{fill:#E6B6CE;stroke:#C98FAE;animation:pop .45s ease}
+.scene .bob{animation:bob .55s ease-in-out infinite alternate}
+.scene .lg,.scene .am{transform-box:fill-box;transform-origin:50% 0;animation:swing .55s ease-in-out infinite alternate}
+.scene .lg.b,.scene .am.a{animation-direction:alternate-reverse}
+.scene .wheel{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
+.scene .wave{transform-box:fill-box;transform-origin:50% 100%;animation:wave 1.4s ease-in-out infinite}
+.scene .cloud{transform:translateX(var(--x,0px));animation:drift var(--dur,70s) linear infinite;animation-delay:var(--delay,0s)}
+.scene .sun{transform-box:fill-box;transform-origin:center;animation:pulse 4s ease-in-out infinite}
+.scene .steam{animation:steam 2.4s ease-in-out infinite}
+@keyframes walk-x{from{transform:translateX(-140px)}to{transform:translateX(1340px)}}
+@keyframes walk-rev{from{transform:translateX(1340px)}to{transform:translateX(-140px)}}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes swing{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wave{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-38deg)}}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(1460px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .scene *{animation:none!important}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .js .mcell{transform:none;transition:none}
+  .checks .ck{stroke-dashoffset:0;transition:none}
+}
+@media (max-width:1180px){.brand .long{display:none}}
+@media (max-width:1100px){nav.menu{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}}
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split,.waffle-box{grid-template-columns:1fr}
+  .grid2,.docs{grid-template-columns:1fr}
+  .waffle{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .brand .long{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section.sec{padding:60px 0}
+  .tbl.stack thead{display:none}
+  .tbl.stack,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block;width:100%}
+  .tbl.stack tr{border-top:1px solid var(--line);padding:8px 0}
+  .tbl.stack td{border:0;padding:4px 14px}
+  .tbl.stack td.q{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:4px 14px 2px;padding:0;border-radius:50%;background:var(--avena);font-size:.9rem}
+  .tbl.stack td[data-label]::before{content:attr(data-label);display:block;font-size:.75rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+  .viewer iframe{height:70vh;min-height:420px}
+  .viewer .mobile-hint{display:block}
+  .mosaic{height:240px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6" r="5" fill="#E6B6CE"/><path d="M3 29V17a7 7 0 0 1 14 0v12z" fill="#AADFC5"/></svg>
+      <span>Informalidad <span class="long">laboral en México</span></span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#marco">Conceptos</a>
+      <a href="#poblacion">Población</a>
+      <a href="#justificacion">Justificación</a>
+      <a href="#muestra">Muestra</a>
+      <a href="#cuestionario">Cuestionario</a>
+      <a href="#bayes">Bayes</a>
+      <a href="#conclusiones">Conclusiones</a>
+      <a href="#referencias">Referencias</a>
+      <a href="#documentos">Documentos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <h1>Informalidad Laboral en México</h1>
+    <p class="sub">Población objetivo, tamaño de muestra, cuestionario y Teorema de Bayes con datos de la Encuesta Nacional de Ocupación y Empleo (ENOE) del INEGI.</p>
+    <p class="by">Elaborado por: Ana Valeria Ornelas Cruces</p>
+    <div class="hero-btns">
+      <a class="btn main" href="documentos/Informalidad_Laboral_en_Mexico_Ana_Valeria_Ornelas_Cruces.pdf" target="_blank" rel="noopener">Leer el trabajo (PDF)</a>
+      <a class="btn" href="#documentos">Ver documentos citados</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-count="55" data-dec="0">55</span> de 100</b><span>personas ocupadas trabajan en la informalidad (III-2026)</span></div>
+      <div class="stat"><b><span data-count="33.1" data-dec="1">33.1</span> mill.</b><span>personas con empleo informal</span></div>
+      <div class="stat"><b>n = <span data-count="381" data-dec="0">381</span></b><span>tamaño de muestra con 95% de confianza y ±5 puntos</span></div>
+      <div class="stat"><b><span data-count="55.7" data-dec="1">55.7</span>%</b><span>probabilidad de ser informal si se es mujer</span></div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Escena animada: personas formales en color menta y personas informales en rosa caminan frente a una oficina y un puesto callejero; una repartidora pasa en bicicleta."><g class="sun" aria-hidden="true"><circle cx="1110" cy="64" r="40" fill="#F3E8C0" opacity=".45"/><circle cx="1110" cy="64" r="27" fill="#F3E8C0"/></g><g class="cloud" style="--dur:95s;--delay:-20s;--x:420px"><g transform="translate(0 38) scale(1)" fill="#FFFFFF" fill-opacity=".85"><ellipse cx="30" cy="20" rx="30" ry="12"/><ellipse cx="55" cy="13" rx="22" ry="14"/><ellipse cx="78" cy="21" rx="24" ry="10"/></g></g><g class="cloud" style="--dur:120s;--delay:-75s;--x:760px"><g transform="translate(0 72) scale(0.8)" fill="#FFFFFF" fill-opacity=".85"><ellipse cx="30" cy="20" rx="30" ry="12"/><ellipse cx="55" cy="13" rx="22" ry="14"/><ellipse cx="78" cy="21" rx="24" ry="10"/></g></g><g class="cloud" style="--dur:140s;--delay:-40s;--x:80px"><g transform="translate(0 58) scale(0.65)" fill="#FFFFFF" fill-opacity=".85"><ellipse cx="30" cy="20" rx="30" ry="12"/><ellipse cx="55" cy="13" rx="22" ry="14"/><ellipse cx="78" cy="21" rx="24" ry="10"/></g></g><path d="M0 214C150 176 300 204 450 188C600 172 750 200 900 182C1050 164 1150 190 1200 184V250H0Z" fill="#CDE3B6"/><g aria-hidden="true"><rect x="120" y="122" width="80" height="120" rx="4" fill="#CFE7C2" stroke="#A9CF96" stroke-width="1.5"/><rect x="132" y="136" width="14" height="12" rx="1.5" fill="#EEF6E8"/><rect x="132" y="160" width="14" height="12" rx="1.5" fill="#EEF6E8"/><rect x="132" y="184" width="14" height="12" rx="1.5" fill="#EEF6E8"/><rect x="132" y="208" width="14" height="12" rx="1.5" fill="#EEF6E8"/><rect x="156" y="136" width="14" height="12" rx="1.5" fill="#EEF6E8"/><rect x="156" y="160" width="14" height="12" rx="1.5" fill="#EEF6E8"/><rect x="156" y="184" width="14" height="12" rx="1.5" fill="#EEF6E8"/><rect x="156" y="208" width="14" height="12" rx="1.5" fill="#EEF6E8"/><rect x="350" y="132" width="88" height="110" rx="4" fill="#C7EBDA" stroke="#9ED3BA" stroke-width="1.5"/><rect x="362" y="146" width="14" height="12" rx="1.5" fill="#EAF6EF"/><rect x="362" y="170" width="14" height="12" rx="1.5" fill="#EAF6EF"/><rect x="362" y="194" width="14" height="12" rx="1.5" fill="#EAF6EF"/><rect x="384" y="146" width="14" height="12" rx="1.5" fill="#EAF6EF"/><rect x="384" y="170" width="14" height="12" rx="1.5" fill="#EAF6EF"/><rect x="384" y="194" width="14" height="12" rx="1.5" fill="#EAF6EF"/><rect x="406" y="146" width="14" height="12" rx="1.5" fill="#EAF6EF"/><rect x="406" y="170" width="14" height="12" rx="1.5" fill="#EAF6EF"/><rect x="406" y="194" width="14" height="12" rx="1.5" fill="#EAF6EF"/><rect x="190" y="88" width="170" height="154" rx="6" fill="#AADFC5" stroke="#7DBEA0" stroke-width="2"/><rect x="182" y="80" width="186" height="12" rx="3" fill="#8FCFB1"/><rect x="204" y="100" width="26" height="18" rx="2" fill="#F3FBF7"/><rect x="242" y="100" width="26" height="18" rx="2" fill="#F5EEC9"/><rect x="280" y="100" width="26" height="18" rx="2" fill="#F3FBF7"/><rect x="318" y="100" width="26" height="18" rx="2" fill="#F3FBF7"/><rect x="204" y="128" width="26" height="18" rx="2" fill="#F3FBF7"/><rect x="242" y="128" width="26" height="18" rx="2" fill="#F3FBF7"/><rect x="280" y="128" width="26" height="18" rx="2" fill="#F5EEC9"/><rect x="318" y="128" width="26" height="18" rx="2" fill="#F3FBF7"/><rect x="204" y="156" width="26" height="18" rx="2" fill="#F5EEC9"/><rect x="242" y="156" width="26" height="18" rx="2" fill="#F3FBF7"/><rect x="280" y="156" width="26" height="18" rx="2" fill="#F3FBF7"/><rect x="318" y="156" width="26" height="18" rx="2" fill="#F5EEC9"/><rect x="204" y="184" width="26" height="18" rx="2" fill="#F3FBF7"/><rect x="318" y="184" width="26" height="18" rx="2" fill="#F3FBF7"/><rect x="245" y="182" width="60" height="10" rx="2" fill="#FFFFFF" stroke="#7DBEA0" stroke-width="1.2"/><rect x="255" y="196" width="40" height="46" rx="3" fill="#7DBEA0"/><path d="M275 196v46" stroke="#AADFC5" stroke-width="1.5"/></g><g aria-hidden="true"><rect x="516" y="196" width="8" height="46" rx="2" fill="#B39B5E"/><g class="sway"><circle cx="523" cy="180" r="27" fill="#9DC98B"/><circle cx="520" cy="176" r="26" fill="#B8D8A8"/><circle cx="500" cy="188" r="17" fill="#B8D8A8"/><circle cx="541" cy="188" r="17" fill="#B8D8A8"/><circle cx="512" cy="168" r="4" fill="#E6B6CE"/><circle cx="531" cy="182" r="4" fill="#E6B6CE"/><circle cx="506" cy="190" r="3.5" fill="#E6B6CE"/></g></g><g aria-hidden="true"><rect x="668" y="150" width="4" height="92" fill="#8E9C93"/><path d="M670 152q0 -14 16 -14" fill="none" stroke="#8E9C93" stroke-width="3"/><path d="M680 136h14l-3 8h-8z" fill="#8E9C93"/><circle cx="687" cy="146" r="3.5" fill="#F5EEC9"/></g><g aria-hidden="true"><path d="M812 100L830 84H1004L1022 100Z" fill="#E6B6CE" stroke="#C98FAE" stroke-width="1.5"/><rect x="828" y="118" width="6" height="124" fill="#B39B5E"/><rect x="1000" y="118" width="6" height="124" fill="#B39B5E"/><rect x="818" y="100" width="18" height="32" fill="#E6B6CE"/><rect x="836" y="100" width="18" height="32" fill="#FFF6FA"/><rect x="854" y="100" width="18" height="32" fill="#E6B6CE"/><rect x="872" y="100" width="18" height="32" fill="#FFF6FA"/><rect x="890" y="100" width="18" height="32" fill="#E6B6CE"/><rect x="908" y="100" width="18" height="32" fill="#FFF6FA"/><rect x="926" y="100" width="18" height="32" fill="#E6B6CE"/><rect x="944" y="100" width="18" height="32" fill="#FFF6FA"/><rect x="962" y="100" width="18" height="32" fill="#E6B6CE"/><rect x="980" y="100" width="18" height="32" fill="#FFF6FA"/><rect x="998" y="100" width="18" height="32" fill="#E6B6CE"/><path d="M818 132a9 9 0 0 0 18 0z" fill="#E6B6CE"/><path d="M836 132a9 9 0 0 0 18 0z" fill="#FFF6FA"/><path d="M854 132a9 9 0 0 0 18 0z" fill="#E6B6CE"/><path d="M872 132a9 9 0 0 0 18 0z" fill="#FFF6FA"/><path d="M890 132a9 9 0 0 0 18 0z" fill="#E6B6CE"/><path d="M908 132a9 9 0 0 0 18 0z" fill="#FFF6FA"/><path d="M926 132a9 9 0 0 0 18 0z" fill="#E6B6CE"/><path d="M944 132a9 9 0 0 0 18 0z" fill="#FFF6FA"/><path d="M962 132a9 9 0 0 0 18 0z" fill="#E6B6CE"/><path d="M980 132a9 9 0 0 0 18 0z" fill="#FFF6FA"/><path d="M998 132a9 9 0 0 0 18 0z" fill="#E6B6CE"/><g transform="translate(906 218)"><rect x="-11.5" y="-41" width="4.5" height="18" rx="2.25" fill="#B9789A"/><rect x="-8.5" y="-44" width="17" height="25" rx="7" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4"/><circle cx="0" cy="-52.5" r="7.5" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4"/><path d="M-8 -38h16v8h-16z" fill="#FFF6FA" opacity=".9"/><g class="wave"><rect x="7" y="-61" width="4.5" height="20" rx="2.25" fill="#B9789A"/></g></g><rect x="836" y="190" width="162" height="10" rx="2" fill="#E0D2A6" stroke="#B39B5E" stroke-width="1.2"/><rect x="842" y="200" width="150" height="40" fill="#F3ECD5" stroke="#D9C996" stroke-width="1"/><rect x="842" y="212" width="150" height="7" fill="#B8D8A8"/><circle cx="851" cy="184" r="6" fill="#B8D8A8" stroke="#8FAE6C" stroke-width="1"/><circle cx="863" cy="184" r="6" fill="#E6B6CE" stroke="#B9789A" stroke-width="1"/><circle cx="857" cy="174" r="6" fill="#E0D2A6" stroke="#B39B5E" stroke-width="1"/><circle cx="970" cy="184" r="6" fill="#AADFC5" stroke="#5FA585" stroke-width="1"/><circle cx="982" cy="184" r="6" fill="#E6B6CE" stroke="#B9789A" stroke-width="1"/><circle cx="976" cy="174" r="6" fill="#B8D8A8" stroke="#8FAE6C" stroke-width="1"/><path d="M920 176h30l-3 14h-24z" fill="#E0D2A6" stroke="#B39B5E" stroke-width="1.2"/><rect x="917" y="173" width="36" height="4" rx="2" fill="#B39B5E"/><path class="steam" style="animation-delay:0s" d="M924 168c-4 -4 4 -7 0 -12" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path class="steam" style="animation-delay:0.8s" d="M934 168c-4 -4 4 -7 0 -12" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path class="steam" style="animation-delay:1.6s" d="M944 168c-4 -4 4 -7 0 -12" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/></g><rect x="0" y="240" width="1200" height="24" fill="#F4F8EA"/><path d="M0 240.5H1200" stroke="#C6DBAE" stroke-width="1.5"/><rect x="0" y="264" width="1200" height="16" fill="#B8D8A8"/><g class="walk" style="--dur:26s;--delay:-3s;--x:300px"><g transform="translate(0 256)"><g transform="scale(1.12 1.12)"><g class="bob" style="animation-delay:-0.00s"><rect class="lg a" x="-6" y="-21" width="5.5" height="21" rx="2.75" fill="#5FA585"/><rect class="lg b" x="0.5" y="-21" width="5.5" height="21" rx="2.75" fill="#5FA585"/><g class="am a"><rect x="-11.5" y="-41" width="4.5" height="18" rx="2.25" fill="#5FA585"/></g><rect x="-8.5" y="-44" width="17" height="25" rx="7" fill="#AADFC5" stroke="#5FA585" stroke-width="1.4"/><circle cx="0" cy="-52.5" r="7.5" fill="#AADFC5" stroke="#5FA585" stroke-width="1.4"/><path d="M0 -43l-2 3 2 9 2-9z" fill="#5FA585"/><g class="am b"><rect x="7" y="-41" width="4.5" height="18" rx="2.25" fill="#5FA585"/><rect x="3.3" y="-24" width="12" height="9" rx="1.6" fill="#B39B5E" stroke="#8B7A45" stroke-width="1"/><path d="M7.3 -24v-2h4v2" fill="none" stroke="#8B7A45" stroke-width="1.2"/></g></g></g></g></g>
+<g class="walk" style="--dur:33s;--delay:-14s;--x:610px"><g transform="translate(0 256)"><g transform="scale(1.12 1.12)"><g class="bob" style="animation-delay:-0.13s"><rect class="lg a" x="-6" y="-21" width="5.5" height="21" rx="2.75" fill="#B9789A"/><rect class="lg b" x="0.5" y="-21" width="5.5" height="21" rx="2.75" fill="#B9789A"/><g class="am a"><rect x="-11.5" y="-41" width="4.5" height="18" rx="2.25" fill="#B9789A"/></g><rect x="-8.5" y="-44" width="17" height="25" rx="7" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4"/><circle cx="0" cy="-52.5" r="7.5" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4"/><rect x="-10" y="-72.5" width="20" height="12" rx="2" fill="#E0D2A6" stroke="#B39B5E" stroke-width="1.2"/><path d="M-10 -66.5h20" stroke="#B39B5E" stroke-width="1"/><g class="am b"><rect x="7" y="-41" width="4.5" height="18" rx="2.25" fill="#B9789A"/></g></g></g></g></g>
+<g class="walk rev" style="--dur:30s;--delay:-8s;--x:760px"><g transform="translate(0 256)"><g transform="scale(-1.12 1.12)"><g class="bob" style="animation-delay:-0.26s"><rect class="lg a" x="-6" y="-21" width="5.5" height="21" rx="2.75" fill="#B9789A"/><rect class="lg b" x="0.5" y="-21" width="5.5" height="21" rx="2.75" fill="#B9789A"/><g class="am a"><rect x="-11.5" y="-41" width="4.5" height="18" rx="2.25" fill="#B9789A"/></g><rect x="-8.5" y="-44" width="17" height="25" rx="7" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4"/><circle cx="0" cy="-52.5" r="7.5" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4"/><g class="am b"><rect x="7" y="-41" width="4.5" height="18" rx="2.25" fill="#B9789A"/><path d="M5.5 -26h11.5l-1.6 11h-8.3z" fill="#DFEDC2" stroke="#8FAE6C" stroke-width="1.1"/><path d="M8.3 -26q3 -5 6 0" fill="none" stroke="#8FAE6C" stroke-width="1.1"/></g></g></g></g></g>
+<g class="walk" style="--dur:24s;--delay:-18s;--x:470px"><g transform="translate(0 256)"><g transform="scale(1.12 1.12)"><g class="bob" style="animation-delay:-0.39s"><rect class="lg a" x="-6" y="-21" width="5.5" height="21" rx="2.75" fill="#5FA585"/><rect class="lg b" x="0.5" y="-21" width="5.5" height="21" rx="2.75" fill="#5FA585"/><g class="am a"><rect x="-11.5" y="-41" width="4.5" height="18" rx="2.25" fill="#5FA585"/></g><rect x="-8.5" y="-44" width="17" height="25" rx="7" fill="#AADFC5" stroke="#5FA585" stroke-width="1.4"/><circle cx="0" cy="-52.5" r="7.5" fill="#AADFC5" stroke="#5FA585" stroke-width="1.4"/><path d="M-4 -43l4 7 4-7" fill="none" stroke="#5FA585" stroke-width="1"/><rect x="-2.5" y="-37" width="5" height="6" rx="1" fill="#FFFFFF" stroke="#5FA585" stroke-width="1"/><g class="am b"><rect x="7" y="-41" width="4.5" height="18" rx="2.25" fill="#5FA585"/></g></g></g></g></g>
+<g class="walk" style="--dur:16s;--delay:-5s;--x:1040px"><g transform="translate(0 256)"><g transform="scale(1.12 1.12)"><g class="bob" style="animation-duration:.3s"><g transform="rotate(18 -6 -28)"><rect x="-28" y="-55" width="18" height="16" rx="2" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4"/><path d="M-28 -48.5h18" stroke="#B9789A" stroke-width="1"/></g><g transform="translate(-17 -10)"><g class="wheel"><circle r="10" fill="#FFFFFF" fill-opacity=".35" stroke="#4B5850" stroke-width="2.2"/><path d="M-10 0H10M0 -10V10M-7 -7L7 7M-7 7L7 -7" stroke="#4B5850" stroke-width="1"/></g></g><g transform="translate(17 -10)"><g class="wheel"><circle r="10" fill="#FFFFFF" fill-opacity=".35" stroke="#4B5850" stroke-width="2.2"/><path d="M-10 0H10M0 -10V10M-7 -7L7 7M-7 7L7 -7" stroke="#4B5850" stroke-width="1"/></g></g><path d="M-17 -10L-3 -10L-8 -26M-3 -10L12 -26M-8 -26L12 -26M12 -26L17 -10M11 -31L12 -26" stroke="#B9789A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 -32h7" stroke="#4B5850" stroke-width="2.2" stroke-linecap="round"/><path d="M-12 -28h8" stroke="#4B5850" stroke-width="2.6" stroke-linecap="round"/><path d="M-5 -28L4 -20L-2 -10" stroke="#B9789A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-8" y="-52" width="16" height="25" rx="7" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4" transform="rotate(18 -6 -28)"/><circle cx="9.5" cy="-57" r="7.5" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4"/><path d="M5 -45L12 -32" stroke="#B9789A" stroke-width="4.5" stroke-linecap="round"/></g></g></g></g>
+<g class="walk rev" style="--dur:35s;--delay:-24s;--x:1130px"><g transform="translate(0 256)"><g transform="scale(-1.12 1.12)"><g class="bob" style="animation-delay:-0.65s"><rect class="lg a" x="-6" y="-21" width="5.5" height="21" rx="2.75" fill="#5FA585"/><rect class="lg b" x="0.5" y="-21" width="5.5" height="21" rx="2.75" fill="#5FA585"/><g class="am a"><rect x="-11.5" y="-41" width="4.5" height="18" rx="2.25" fill="#5FA585"/></g><rect x="-8.5" y="-44" width="17" height="25" rx="7" fill="#AADFC5" stroke="#5FA585" stroke-width="1.4"/><circle cx="0" cy="-52.5" r="7.5" fill="#AADFC5" stroke="#5FA585" stroke-width="1.4"/><path d="M0 -43l-2 3 2 9 2-9z" fill="#5FA585"/><g class="am b"><rect x="7" y="-41" width="4.5" height="18" rx="2.25" fill="#5FA585"/><rect x="5" y="-33" width="11" height="13" rx="1.2" fill="#FFFFFF" stroke="#5FA585" stroke-width="1"/><path d="M7.5 -29h6M7.5 -26h6" stroke="#5FA585" stroke-width="0.9"/></g></g></g></g></g>
+<g class="walk" style="--dur:28s;--delay:-21s;--x:60px"><g transform="translate(0 256)"><g transform="scale(1.12 1.12)"><g class="bob" style="animation-delay:-0.78s"><rect class="lg a" x="-6" y="-21" width="5.5" height="21" rx="2.75" fill="#B9789A"/><rect class="lg b" x="0.5" y="-21" width="5.5" height="21" rx="2.75" fill="#B9789A"/><g class="am a"><rect x="-11.5" y="-41" width="4.5" height="18" rx="2.25" fill="#B9789A"/></g><rect x="-8.5" y="-44" width="17" height="25" rx="7" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4"/><circle cx="0" cy="-52.5" r="7.5" fill="#E6B6CE" stroke="#B9789A" stroke-width="1.4"/><path d="M-7.6 -54a7.6 7.6 0 0 1 15.2 0z" fill="#B9789A"/><rect x="5" y="-55.4" width="7.5" height="2.4" rx="1.2" fill="#B9789A"/><g class="am b"><rect x="7" y="-41" width="4.5" height="18" rx="2.25" fill="#B9789A"/></g></g></g></g></g></svg>
+</section>
+
+<section class="sec" id="marco">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot">•</span>Marco Conceptual</div>
+      <h2>Los conceptos de la ENOE</h2>
+    </div>
+    <div class="grid2">
+      <article class="card def reveal"><h3><i style="background:var(--avena)"></i>Población de 15 años y más</h3><p>Es la población que se usa para los indicadores laborales. La ENOE capta datos desde los 12 años, pero excluye de 12 a 14 en esos indicadores, conforme a la ley laboral mexicana. <span class="cite">(INEGI, 2022, pág. 13).</span></p></article>
+      <article class="card def reveal"><h3><i style="background:var(--pistacho)"></i>Población Económicamente Activa (PEA)</h3><p>Agrupa a quienes ofrecen su trabajo, es decir, los ocupados y los desocupados que buscan empleo activamente. Su periodo de referencia es la semana anterior a la entrevista. <span class="cite">(INEGI, 2022, pág. 8).</span></p></article>
+      <article class="card def reveal"><h3><i style="background:var(--menta)"></i>Ocupados</h3><p>Son quienes realizaron una actividad económica en la semana de referencia, según el "criterio de la hora". También cuentan quienes faltaron temporalmente, si conservan su vínculo laboral. <span class="cite">(INEGI, 2022, pág. 11).</span></p></article>
+      <article class="card def reveal"><h3><i style="background:var(--rosa)"></i>El sector informal</h3><p>Son los negocios que funcionan con recursos del hogar sin constituirse como empresa. En la práctica, INEGI los identifica porque no llevan contabilidad. <span class="cite">(INEGI, 2022, pág. 14).</span></p></article>
+    </div>
+    <figure class="fig reveal">
+      <img src="img/marco-conceptual.png" width="2400" height="1500" loading="lazy" alt="Mapa conceptual de la ENOE: la población de 15 años y más se divide en población económicamente activa (ocupados y desocupados abiertos) y población no económicamente activa (disponibles y no disponibles). Dentro de los ocupados están la subocupación y la informalidad, que aparece resaltada.">
+    </figure>
+  </div>
+</section>
+
+<section class="sec alt-avena" id="poblacion">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot">a</span>Población Objetivo</div>
+      <h2>Personas ocupadas de 15 años y más</h2>
+    </div>
+    <div class="split">
+      <p class="lead reveal">Personas ocupadas de 15 años y más que residen en viviendas particulares<sup><a href="#nota-1" id="ref-1" aria-label="Nota 1">1</a></sup> de México, en el tercer trimestre de 2026.</p>
+      <figure class="fig chart reveal">
+        <img src="img/poblacion-ocupada-2022-2026.png" width="888" height="829" loading="lazy" alt="Gráfica de barras de la población ocupada de 15 años y más, del primer trimestre de 2022 al tercer trimestre de 2026, en millones de personas: pasa de 56.1 a 60.2 millones.">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="justificacion">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot">b</span>Justificación</div>
+      <h2>Por qué estudiar la informalidad</h2>
+    </div>
+    <div class="reveal" style="max-width:820px">
+      <p>De acuerdo con el boletín de la Encuesta Nacional de Ocupación y Empleo (ENOE) del tercer trimestre, publicado el 25 de noviembre de 2026 por el INEGI;</p>
+      <blockquote>“en México, 55 de cada 100 personas ocupadas trabajan en la informalidad y en el 3T 2026 se registraron 33.1 millones de personas con empleo informal.” <span class="cite">(INEGI, 2026b).</span></blockquote>
+      <p>Lo que limita la productividad con actividades de menor valor agregado para el producto interno bruto (PIB), al ahorro para el retiro y la recaudación fiscal.</p>
+      <p>Por lo que, el problema que se estudia es por qué 55 de cada 100 de ellas trabajan en la informalidad y quiénes tienen más probabilidad de hacerlo. Además, la informalidad dejó de bajar y el empleo nuevo se concentra en el sector informal. Por eso la población ocupada es el grupo clave para estudiarla.</p>
+    </div>
+
+    <div class="waffle-box card reveal" id="waffle-box">
+      <div>
+        <div class="waffle" id="waffle" role="img" aria-label="100 figuras de personas: 55 en rosa representan a las personas ocupadas en la informalidad y 45 en menta a las formales."></div>
+        <div class="legend"><span><i style="background:var(--rosa)"></i>Informal</span><span><i style="background:var(--menta)"></i>Formal</span></div>
+      </div>
+      <div class="waffle-num"><b><span id="waffle-count">0</span> de 100</b><span>personas ocupadas trabajan en la informalidad en el III-2026.</span></div>
+    </div>
+
+    <div class="split">
+      <div class="reveal">
+        <h3 class="sub-i"><span>i</span>La informalidad dejó de bajar</h3>
+        <p>En cifras desestacionalizadas, la tasa bajó hasta cerca de 54% a finales de 2024. Desde mediados de 2025 subió a alrededor de 55% y ahí se ha quedado en 2026, aún debajo del promedio de 2011 a 2019 (57.7%). En las cifras trimestrales fue de 55.0% en el III-2026 y de 55.4% un año antes: se estancó, no siguió subiendo.</p>
+      </div>
+      <figure class="fig chart reveal">
+        <img src="img/informalidad-laboral.png" width="597" height="860" loading="lazy" alt="Gráfica de líneas de la tasa de informalidad laboral como porcentaje de la población ocupada, de enero de 2019 a 2026, en cifras desestacionalizadas. Una línea punteada marca el promedio 2011-2019 y un círculo rojo resalta el periodo reciente, cuando la tasa se mantiene alrededor de 55%.">
+      </figure>
+    </div>
+
+    <div class="split">
+      <div class="reveal">
+        <h3 class="sub-i"><span>ii</span>El empleo nuevo se concentra en el sector informal</h3>
+        <p>En el promedio de 12 meses, el empleo formal pasó de sumar unas 800 mil personas al año en 2024 a valores negativos o cercanos a cero desde octubre de 2025. En cambio, el sector informal aporta entre 0.6 y 0.8 millones de personas al año desde finales de 2025. Según el boletín, entre el III-2025 y el III-2026 el sector informal sumó 643,723 personas, más que todo el aumento de la población ocupada (628,993).</p>
+      </div>
+      <figure class="fig chart reveal">
+        <img src="img/ocupacion-por-formalidad.png" width="591" height="802" loading="lazy" alt="Gráfica de barras apiladas de la variación de la población ocupada por formalidad, en millones de personas, promedio de 12 meses, de enero de 2024 a octubre de 2026. La aportación del empleo formal baja hasta valores negativos o cercanos a cero desde finales de 2025, mientras que el empleo informal en el sector informal aporta la mayor parte del aumento; una línea negra muestra el total.">
+      </figure>
+    </div>
+
+    <div class="split">
+      <div class="reveal">
+        <h3 class="sub-i"><span>iii</span>El empleo crece cada vez menos</h3>
+        <p>El promedio de 12 meses de la variación anual bajó de 1.29 millones de personas en enero de 2024 a 0.37 millones en octubre de 2026. Además, la variación anual fue negativa en cuatro de los últimos cinco meses: en octubre de 2026 había 60.7 millones de ocupados<sup><a href="#nota-2" id="ref-2" aria-label="Nota 2">2</a></sup>, 0.2 millones menos que un año antes.</p>
+      </div>
+      <figure class="fig chart reveal">
+        <img src="img/poblacion-ocupada-variacion.png" width="591" height="788" loading="lazy" alt="Gráfica de la variación anual de la población ocupada en millones de personas, de enero de 2024 a octubre de 2026. Las barras claras del promedio de 12 meses bajan de cerca de 1.3 a 0.37 millones, y la línea de la variación anual de cada mes es negativa en varios meses recientes.">
+      </figure>
+    </div>
+
+    <div class="card reveal" style="max-width:820px">
+      <h3 class="sub-i" style="margin-top:0"><span>iv</span>Problemática principal</h3>
+      <p style="margin:0">En el III-2026, 33,110,629 personas trabajaban en la informalidad, el 55.0% de los ocupados. La mayoría no tiene servicios de salud ni ahorro para el retiro por su trabajo, y aporta menos a la recaudación. La tasa va de 34.8% en Coahuila a 80.6% en Oaxaca.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt-menta" id="muestra">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot">c</span>Tamaño de la población y cálculo de la muestra</div>
+      <h2>¿A cuántas personas hay que encuestar?</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal">
+        <h3 style="margin:0 0 6px">Tamaño de la población (N)</h3>
+        <p><strong>N = 60,162,442</strong> personas ocupadas de 15 años y más en el 3T-2026 <span class="cite">(INEGI, 2026b, pág. 1).</span></p>
+      </li>
+      <li class="reveal">
+        <h3 style="margin:0 0 6px">Cálculo de la muestra</h3>
+        <p>Con muestreo aleatorio simple, el tamaño de muestra para estimar una proporción en una población finita es:</p>
+        <figure class="fig" style="margin:16px 0">
+          <img src="img/formula-tamano-muestra.png" width="2400" height="1350" loading="lazy" alt="Fórmula del tamaño de muestra para una población finita: n igual a N por Z al cuadrado por p por q, entre e al cuadrado por N menos 1, más Z al cuadrado por p por q. Explica cada variable: n es el tamaño de la muestra, N el tamaño de la población, Z el valor crítico de la normal (1.645 al 90%, 1.96 al 95% y 2.576 al 99%), p la proporción esperada, q igual a 1 menos p y e el margen de error.">
+        </figure>
+        <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr><th>Parámetro</th><th>Valor</th><th>Justificación</th></tr></thead>
+          <tbody>
+            <tr><td><strong>N</strong></td><td class="num">60,162,442</td><td>Población ocupada de 15 años y más, III-2026</td></tr>
+            <tr><td><strong>Z</strong></td><td class="num">1.96</td><td>Nivel de confianza de 95%</td></tr>
+            <tr><td><strong>p</strong></td><td class="num">0.55</td><td>Tasa de informalidad laboral de la ENOE, III-2026 (55.0%)</td></tr>
+            <tr><td><strong>q</strong></td><td class="num">0.45</td><td>1 − p</td></tr>
+            <tr><td><strong>e</strong></td><td class="num">0.05</td><td>Error máximo de ±5 puntos porcentuales</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>Z</mi><mn>2</mn></msup><mo>×</mo><mi>p</mi><mo>×</mo><mi>q</mi><mo>=</mo><msup><mn>1.96</mn><mn>2</mn></msup><mo>×</mo><mn>0.55</mn><mo>×</mo><mn>0.45</mn><mo>=</mo><mn mathvariant="bold" style="font-weight:700;color:#8A3F68">0.950796</mn></mrow><annotation encoding="application/x-tex">Z^{2} \times p \times q = 1.96^{2} \times 0.55 \times 0.45 = \mathbf{0.950796}</annotation></semantics></math></span></div>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>60,162,442</mn><mo>×</mo><mn>0.950796</mn></mrow><mrow><mn>0.0025</mn><mo>×</mo><mn>60,162,441</mn><mo>+</mo><mn>0.950796</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>57,202,209</mn><mn>150,407.05</mn></mfrac></mstyle><mo>=</mo><mn>380.32</mn></mrow><annotation encoding="application/x-tex">n = \dfrac{60{,}162{,}442 \times 0.950796}{0.0025 \times 60{,}162{,}441 + 0.950796} = \dfrac{57{,}202{,}209}{150{,}407.05} = 380.32</annotation></semantics></math></span></div>
+        <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∴</mo><mtext>  </mtext><mi>n</mi><mo>=</mo><mn mathvariant="bold" style="font-weight:700;color:#8A3F68">381</mn></mrow><annotation encoding="application/x-tex">\therefore\; n = \mathbf{381}</annotation></semantics></math></span></div>
+      </li>
+    </ol>
+    <div class="card reveal" style="max-width:820px">
+      <div class="big-n"><b>n = <span data-count="381" data-dec="0">381</span></b><span>personas</span></div>
+      <h3 style="margin:0 0 6px">Observaciones</h3>
+      <p style="margin:0">Se redondea hacia arriba, porque no se puede encuestar a una fracción de persona: <strong>n = 381</strong>. Como N es muy grande, el resultado casi no cambia respecto al de una población infinita (380.32).</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cuestionario">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot">d</span>Cuestionario</div>
+      <h2>Once preguntas para entender la informalidad</h2>
+    </div>
+    <div class="reveal" style="max-width:820px">
+      <p>El cuestionario clasifica a cada persona como formal o informal con los criterios de la ENOE y agrega preguntas sobre las causas de la informalidad, que la ENOE no capta.</p>
+      <p>Las preguntas van en cuatro bloques: perfil (1 a 3), trabajo principal (4 y 5), condición de formalidad (6 a 8) y causas y consecuencias (9 a 11). La última columna indica la pregunta del cuestionario ampliado de la ENOE<sup><a href="#nota-3" id="ref-3" aria-label="Nota 3">3</a></sup> en la que se basa cada una.</p>
+    </div>
+    <div class="reveal" style="margin-top:20px">
+      <table class="tbl stack">
+        <thead><tr><th style="width:56px"></th><th>Pregunta</th><th>Opciones de respuesta</th></tr></thead>
+        <tbody>
+          <tr><td class="q">1</td><td><span class="block-tag" style="background:var(--avena)">Perfil</span><br>Sexo</td><td data-label="Opciones de respuesta">Mujer / Hombre</td></tr>
+          <tr><td class="q">2</td><td>¿Cuántos años cumplidos tiene?</td><td data-label="Opciones de respuesta">Número de años</td></tr>
+          <tr><td class="q">3</td><td>¿Cuál es el último grado de estudios que aprobó?</td><td data-label="Opciones de respuesta">Ninguno / Primaria / Secundaria / Preparatoria o equivalente / Licenciatura o más</td></tr>
+          <tr><td class="q">4</td><td><span class="block-tag" style="background:var(--pistacho)">Trabajo principal</span><br>En su trabajo principal, ¿usted es…?</td><td data-label="Opciones de respuesta">Empleado/a u obrero/a / Jornalero/a o peón / Trabajador/a por su cuenta / Patrón/a o empleador/a / Trabajador/a sin pago</td></tr>
+          <tr><td class="q">5</td><td>¿Cuántas personas trabajan en el negocio, empresa o institución donde trabaja, incluyéndole a usted?</td><td data-label="Opciones de respuesta">1 / 2 a 5 / 6 a 10 / 11 a 50 / 51 o más / No sabe</td></tr>
+          <tr><td class="q">6</td><td><span class="block-tag" style="background:var(--menta)">Condición de formalidad</span><br>Por su trabajo, ¿tiene acceso a servicios médicos?</td><td data-label="Opciones de respuesta">IMSS / ISSSTE o ISSSTE estatal / Pemex, Defensa o Marina / Otra institución / No tiene</td></tr>
+          <tr><td class="q">7</td><td>(Solo si tiene jefe) ¿Tiene contrato por escrito?</td><td data-label="Opciones de respuesta">Sí, temporal / Sí, de base o indefinido / No</td></tr>
+          <tr><td class="q">8</td><td>(Solo si tiene negocio propio) ¿Cómo lleva las cuentas de su negocio?</td><td data-label="Opciones de respuesta">Con contador / Está registrado ante el SAT / En un cuaderno o libreta / No lleva registros</td></tr>
+          <tr><td class="q">9</td><td><span class="block-tag" style="background:var(--rosa)">Causas y consecuencias</span><br>(Solo si en la 6 respondió «No tiene») ¿Cuál es la principal razón por la que trabaja sin prestaciones?</td><td data-label="Opciones de respuesta">No encontró un empleo formal / Gana más así / Necesita horario flexible o cuidar a alguien / Los trámites o impuestos son caros o complicados / No cumple requisitos de escolaridad o experiencia / Otra</td></tr>
+          <tr><td class="q">10</td><td>En los últimos 12 meses, ¿buscó un empleo con prestaciones?</td><td data-label="Opciones de respuesta">Sí / No</td></tr>
+          <tr><td class="q">11</td><td>¿Cuánto gana al mes en este trabajo?</td><td data-label="Opciones de respuesta">Hasta 1 salario mínimo / Más de 1 hasta 2 / Más de 2 hasta 3 / Más de 3 hasta 5 / Más de 5 / No recibe ingresos</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt-rosa" id="bayes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot">e</span>Teorema de Bayes</div>
+      <h2>¿Ser mujer cambia la probabilidad de ser informal?</h2>
+    </div>
+    <div class="reveal" style="max-width:820px">
+      <blockquote>“Es una fórmula matemática que se usa para calcular la probabilidad de que suceda un evento, teniendo en cuenta el uso de nueva información o evidencia que podría afectar a la probabilidad de que suceda el evento en cuestión”. <span class="cite">(Lezama Rodríguez, 2026).</span></blockquote>
+      <p>Para dos eventos A y B, con P(B) &gt; 0, el <em>Teorema de Bayes</em> actualiza la probabilidad de A cuando se observa B:</p>
+    </div>
+    <div class="card reveal">
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">P(A \mid B) = \dfrac{P(A) \cdot P(B \mid A)}{P(B)}</annotation></semantics></math></span></div>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><msup><mi>A</mi><mi>c</mi></msup><mo stretchy="false">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><msup><mi>A</mi><mi>c</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B) = P(A) \cdot P(B \mid A) + P(A^{c}) \cdot P(B \mid A^{c})</annotation></semantics></math></span></div>
+      <p style="margin:6px 0 0"><strong><em>P(A)</em></strong> es la probabilidad previa, <strong><em>P(B | A)</em></strong> es la verosimilitud, <strong><em>P(B)</em></strong> es la probabilidad total de la evidencia y <strong><em>P(A | B)</em></strong> es la probabilidad posterior.</p>
+    </div>
+
+    <h3 class="reveal">e.1. Problemática</h3>
+    <div class="reveal" style="max-width:820px">
+      <p>El problema que se estudia es por qué 55 de cada 100 de ellas trabajan en la informalidad y quiénes tienen más probabilidad de hacerlo, es decir; estimar la probabilidad de ser informal según el sexo.</p>
+      <p>Las mujeres son 41.3% de la población ocupada, así que una asignación proporcional da 157 mujeres y 224 hombres. Con esos tamaños, el margen de error de la tasa de informalidad sería de ±7.8 puntos para mujeres y de ±6.5 para hombres.</p>
+      <p>Ese margen no alcanza para distinguir 55.7% de 54.6%. Para detectar esa diferencia de 1.1 puntos, con 95% de confianza y 80% de potencia, harían falta unas 32 mil personas por grupo. Por eso la encuesta se usa para estudiar las causas, y <strong>el Teorema de Bayes se aplica con las cifras de INEGI.</strong></p>
+    </div>
+
+    <h3 class="reveal">e.2. Aplicación<sup><a href="#nota-4" id="ref-4" aria-label="Nota 4">4</a></sup></h3>
+    <div class="reveal" style="max-width:820px">
+      <p><strong>Si se elige al azar a una persona ocupada en México y resulta ser mujer, ¿qué probabilidad hay de que trabaje en la informalidad?</strong></p>
+      <p class="kicker">Eventos:</p>
+      <div class="events"><span>I = empleo informal</span><span>F = empleo formal</span><span>M = mujer</span><span>H = hombre</span></div>
+    </div>
+
+    <h3 class="reveal">e.3. Datos</h3>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr><th>Sexo</th><th class="num">Informal (I)</th><th class="num">Formal (F)</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          <tr><td>Mujeres (M)</td><td class="num">13,841,863</td><td class="num">11,016,924</td><td class="num">24,858,787</td></tr>
+          <tr><td>Hombres (H)</td><td class="num">19,268,766</td><td class="num">16,034,889</td><td class="num">35,303,655</td></tr>
+          <tr><td><strong>Total</strong></td><td class="num"><strong>33,110,629</strong></td><td class="num"><strong>27,051,813</strong></td><td class="num"><strong>60,162,442</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:8px">Obtenido del: <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf" target="_blank" rel="noopener">boletín de la ENOE, III-2026</a>.</p>
+    </div>
+
+    <div class="mosaic-wrap card reveal" id="mosaic">
+      <p style="margin:0 0 12px;font-weight:700">Los datos en un solo vistazo</p>
+      <div class="mosaic" role="img" aria-label="Mosaico de la población ocupada: las mujeres ocupan 41.3% del ancho y los hombres 58.7%. Dentro de cada grupo, la parte informal mide 55.7% en mujeres y 54.6% en hombres.">
+        <div class="mcol" style="flex:41.3">
+          <div class="mcell inf" style="flex:55.7">Informal<br>55.7%<small>13.8 millones</small></div>
+          <div class="mcell for" style="flex:44.3;transition-delay:.15s">Formal<br>44.3%<small>11.0 millones</small></div>
+        </div>
+        <div class="mcol" style="flex:58.7">
+          <div class="mcell inf" style="flex:54.6;transition-delay:.3s">Informal<br>54.6%<small>19.3 millones</small></div>
+          <div class="mcell for" style="flex:45.4;transition-delay:.45s">Formal<br>45.4%<small>16.0 millones</small></div>
+        </div>
+      </div>
+      <div class="mlab"><div style="flex:41.3">Mujeres · 41.3% de los ocupados</div><div style="flex:58.7">Hombres · 58.7% de los ocupados</div></div>
+      <p class="note" style="margin:12px 0 0">El ancho de cada columna es la proporción de mujeres y hombres entre los ocupados; la altura de cada bloque, la proporción de informales dentro de cada sexo. Elaborado con los datos de la tabla.</p>
+    </div>
+
+    <h3 class="reveal">e.4. Cálculo</h3>
+    <div class="card reveal">
+      <p class="kicker" style="margin-top:0">Probabilidad Previa:</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>33,110,629</mn><mn>60,162,442</mn></mfrac></mstyle><mo>=</mo><mn mathvariant="bold" style="font-weight:700;color:#8A3F68">0.5504</mn></mrow><annotation encoding="application/x-tex">P(I) = \dfrac{33{,}110{,}629}{60{,}162{,}442} = \mathbf{0.5504}</annotation></semantics></math></span></div>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.5504</mn><mo>=</mo><mn mathvariant="bold" style="font-weight:700;color:#8A3F68">0.4496</mn></mrow><annotation encoding="application/x-tex">P(F) = 1 - 0.5504 = \mathbf{0.4496}</annotation></semantics></math></span></div>
+      <p class="kicker">Verosimilitudes:</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>M</mi><mo>∣</mo><mi>I</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>13,841,863</mn><mn>33,110,629</mn></mfrac></mstyle><mo>=</mo><mn mathvariant="bold" style="font-weight:700;color:#8A3F68">0.4180</mn></mrow><annotation encoding="application/x-tex">P(M \mid I) = \dfrac{13{,}841{,}863}{33{,}110{,}629} = \mathbf{0.4180}</annotation></semantics></math></span></div>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>M</mi><mo>∣</mo><mi>F</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>11,016,924</mn><mn>27,051,813</mn></mfrac></mstyle><mo>=</mo><mn mathvariant="bold" style="font-weight:700;color:#8A3F68">0.4073</mn></mrow><annotation encoding="application/x-tex">P(M \mid F) = \dfrac{11{,}016{,}924}{27{,}051{,}813} = \mathbf{0.4073}</annotation></semantics></math></span></div>
+      <p class="kicker">Probabilidad Total:</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>M</mi><mo>∣</mo><mi>I</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>M</mi><mo>∣</mo><mi>F</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(M) = P(M \mid I) \cdot P(I) + P(M \mid F) \cdot P(F)</annotation></semantics></math></span></div>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.4180</mn><mo>⋅</mo><mn>0.5504</mn><mo>+</mo><mn>0.4073</mn><mo>⋅</mo><mn>0.4496</mn></mrow><annotation encoding="application/x-tex">P(M) = 0.4180 \cdot 0.5504 + 0.4073 \cdot 0.4496</annotation></semantics></math></span></div>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∴</mo><mtext>  </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo><mo>=</mo><mn mathvariant="bold" style="font-weight:700;color:#8A3F68">0.4132</mn></mrow><annotation encoding="application/x-tex">\therefore\; P(M) = \mathbf{0.4132}</annotation></semantics></math></span></div>
+      <p class="kicker">Probabilidad A Posteriori:</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>I</mi><mo>∣</mo><mi>M</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>M</mi><mo>∣</mo><mi>I</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo></mrow></mfrac></mstyle><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>0.4180</mn><mo>⋅</mo><mn>0.5504</mn></mrow><mn>0.4132</mn></mfrac></mstyle><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>0.2301</mn><mn>0.4132</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">P(I \mid M) = \dfrac{P(M \mid I) \cdot P(I)}{P(M)} = \dfrac{0.4180 \cdot 0.5504}{0.4132} = \dfrac{0.2301}{0.4132}</annotation></semantics></math></span></div>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>I</mi><mo>∣</mo><mi>M</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.5568</mn></mrow><annotation encoding="application/x-tex">P(I \mid M) = 0.5568</annotation></semantics></math></span></div>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∴</mo><mtext>  </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>I</mi><mo>∣</mo><mi>M</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.557</mn><mo>=</mo><mrow><mn mathvariant="bold" style="font-weight:700;color:#8A3F68">55.7</mn><mi mathvariant="bold" style="font-weight:700;color:#8A3F68">%</mi></mrow></mrow><annotation encoding="application/x-tex">\therefore\; P(I \mid M) = 0.557 = \mathbf{55.7\%}</annotation></semantics></math></span></div>
+    </div>
+
+    <h3 class="reveal">e.5. Comprobación</h3>
+    <p class="reveal" style="max-width:820px">El resultado coincide con la tasa de informalidad de las mujeres que publica INEGI para el III-2026: 55.7%. Con el mismo procedimiento, <strong>P(I | H)</strong> = 0.546, igual a la tasa de los hombres (54.6%).</p>
+
+    <h3 class="reveal">e.6. Interpretación</h3>
+    <div class="reveal" style="max-width:820px">
+      <p>Saber que la persona es mujer sube la probabilidad de informalidad de 55.0% a 55.7%, apenas 0.7 puntos. El sexo, por sí solo, dice poco sobre quién trabaja en la informalidad.</p>
+      <p>La mayoría de los informales son hombres: <strong>P(H | I)</strong> = 58.2%. Aun así, un hombre ocupado tiene menor probabilidad de ser informal que una mujer, porque los hombres son 58.7% de la población ocupada. Confundir <strong>P(H | I)</strong> con <strong>P(I | H)</strong> es el error de ignorar la tasa base, que el Teorema de Bayes corrige.</p>
+      <p>La diferencia entre sexos también es pequeña en términos estadísticos. Los intervalos al 90% que publica INEGI son [55.1, 56.2] para mujeres y [54.1, 55.1] para hombres. <span class="cite">(INEGI, 2026a).</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt-pistacho" id="conclusiones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot">f</span>Conclusiones Generales</div>
+      <h2>Lo que muestra el trabajo</h2>
+    </div>
+    <ul class="checks">
+      <li class="reveal" style="transition-delay:0.00s"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#AADFC5"/><path class="ck" d="M7.5 13.5l3.8 3.8 7.4-8" fill="none" stroke="#26332C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La informalidad abarca a 55 de cada 100 personas ocupadas, y el sexo explica poco de quién trabaja en ella.</li>
+<li class="reveal" style="transition-delay:0.08s"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#AADFC5"/><path class="ck" d="M7.5 13.5l3.8 3.8 7.4-8" fill="none" stroke="#26332C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>En el III-2026 había 33.1 millones de personas en la informalidad. La tasa dejó de bajar y el empleo nuevo se concentra en el sector informal.</li>
+<li class="reveal" style="transition-delay:0.16s"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#AADFC5"/><path class="ck" d="M7.5 13.5l3.8 3.8 7.4-8" fill="none" stroke="#26332C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Una encuesta de 381 personas basta para estimar la tasa nacional con ±5 puntos y 95% de confianza, pero no para comparar a mujeres y hombres.</li>
+<li class="reveal" style="transition-delay:0.24s"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#AADFC5"/><path class="ck" d="M7.5 13.5l3.8 3.8 7.4-8" fill="none" stroke="#26332C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>El cuestionario clasifica la informalidad con los criterios de la ENOE y agrega la pregunta que la ENOE no hace: por qué se trabaja sin prestaciones.</li>
+<li class="reveal" style="transition-delay:0.32s"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#AADFC5"/><path class="ck" d="M7.5 13.5l3.8 3.8 7.4-8" fill="none" stroke="#26332C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>El Teorema de Bayes muestra que ser mujer eleva poco la probabilidad de ser informal, de 55.0% a 55.7%, aunque la mayoría de los informales son hombres.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="referencias">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot">g</span>Referencias</div>
+      <h2>Fuentes citadas</h2>
+    </div>
+    <div class="refs reveal">
+      <p>INEGI. (2022). <em>Encuesta Nacional de Ocupación y Empleo 3era ed.</em> Recuperado el 05 de 12 de 2026, de <a href="https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/enoe_n_diseno_conceptual.pdf" target="_blank" rel="noopener">https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/enoe_n_diseno_conceptual.pdf</a></p>
+      <p>INEGI. (2026a). <em>ENCUESTA NACIONAL DE OCUPACIÓN Y EMPLEO (ENOE): "Características Generales".</em> Recuperado el 06 de 12 de 2026, de <a href="https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/enoe_presentacion_ejecutiva_1026.pdf" target="_blank" rel="noopener">https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/enoe_presentacion_ejecutiva_1026.pdf</a></p>
+      <p>INEGI. (2026b). <em>BOLETÍN DE INDICADOR 703/26.</em> Recuperado el 05 de 12 de 2026, de <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf" target="_blank" rel="noopener">https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf</a></p>
+      <p>Lezama Rodríguez, E. A. (2026, 24 de agosto). Teorema de Bayes [Diapositivas de PowerPoint]. Estadística, Programa Único de Especializaciones en Economía, Universidad Nacional Autónoma de México.</p>
+    </div>
+    <div class="notes reveal">
+      <ol>
+        <li id="nota-1">La ENOE observa viviendas particulares habitadas y analiza a los hogares y a sus residentes. Por eso la población objetivo excluye a quienes viven en viviendas colectivas, como cárceles o cuarteles. (INEGI, 2026b, pág. 16). <a href="#ref-1" aria-label="Volver al texto de la nota 1">↩</a></li>
+        <li id="nota-2">Dato obtenido de las características generales metodológicas. (INEGI, 2026a, pág. 7). <a href="#ref-2" aria-label="Volver al texto de la nota 2">↩</a></li>
+        <li id="nota-3">Cuestionario de Ocupación y Empleo; <a href="https://inegi.org.mx/contenidos/programas/enoe/15ymas/doc/c_amp_v6.pdf" target="_blank" rel="noopener">https://inegi.org.mx/contenidos/programas/enoe/15ymas/doc/c_amp_v6.pdf</a> <a href="#ref-3" aria-label="Volver al texto de la nota 3">↩</a></li>
+        <li id="nota-4">Las cifras de la aplicación deben ser de la población objetivo obtenidas del boletín de la ENOE, III – 2026. (INEGI, 2026b). <a href="#ref-4" aria-label="Volver al texto de la nota 4">↩</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt-vainilla" id="documentos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot">•</span>Documentos</div>
+      <h2>Consulta el trabajo y los documentos citados</h2>
+      <p class="lead" style="margin-top:10px">Ábrelos aquí mismo, en otra pestaña o descárgalos.</p>
+    </div>
+    <div class="docs" id="docs">
+      <article class="doc reveal featured"><div class="doc-top"><div class="doc-ic" aria-hidden="true">PDF</div><div><h3>Informalidad Laboral en México</h3><p>Trabajo final · Ana Valeria Ornelas Cruces · PDF, 10 páginas, 0.6 MB</p></div></div><p>El trabajo completo: marco conceptual, población objetivo, justificación, cálculo de la muestra, cuestionario, Teorema de Bayes y conclusiones.</p><div class="btns"><button class="btn main" type="button" data-view="v-trabajo" aria-expanded="false" aria-controls="v-trabajo">Ver aquí</button><a class="btn" href="documentos/Informalidad_Laboral_en_Mexico_Ana_Valeria_Ornelas_Cruces.pdf" target="_blank" rel="noopener">Abrir en otra pestaña</a><a class="btn" href="documentos/Informalidad_Laboral_en_Mexico_Ana_Valeria_Ornelas_Cruces.pdf" download>Descargar</a></div></article><div class="viewer" id="v-trabajo" hidden><div class="viewer-bar"><span>Informalidad Laboral en México</span><button class="btn" type="button" data-close="v-trabajo">Cerrar</button></div><p class="mobile-hint">Si el PDF no se muestra en tu celular, usa «Abrir en otra pestaña».</p><iframe title="Informalidad Laboral en México" data-src="documentos/Informalidad_Laboral_en_Mexico_Ana_Valeria_Ornelas_Cruces.pdf#view=FitH"></iframe></div>
+<article class="doc reveal inegi"><div class="doc-top"><div class="doc-ic" aria-hidden="true">PDF</div><div><h3>Boletín de indicador 703/26: ENOE, tercer trimestre de 2026</h3><p>INEGI (2026b) · PDF, 16 páginas, 0.5 MB</p></div></div><p>Fuente de la cita de 55 de cada 100, del tamaño de la población (N) y de los datos por sexo del Teorema de Bayes.</p><div class="btns"><button class="btn main" type="button" data-view="v-inegi-2026b" aria-expanded="false" aria-controls="v-inegi-2026b">Ver aquí</button><a class="btn" href="documentos/INEGI_2026b_Boletin_703-26_ENOE_III-2026.pdf" target="_blank" rel="noopener">Abrir en otra pestaña</a><a class="btn" href="documentos/INEGI_2026b_Boletin_703-26_ENOE_III-2026.pdf" download>Descargar</a><a class="btn" href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf" target="_blank" rel="noopener">Fuente original (INEGI)</a></div></article><div class="viewer" id="v-inegi-2026b" hidden><div class="viewer-bar"><span>Boletín de indicador 703/26: ENOE, tercer trimestre de 2026</span><button class="btn" type="button" data-close="v-inegi-2026b">Cerrar</button></div><p class="mobile-hint">Si el PDF no se muestra en tu celular, usa «Abrir en otra pestaña».</p><iframe title="Boletín de indicador 703/26: ENOE, tercer trimestre de 2026" data-src="documentos/INEGI_2026b_Boletin_703-26_ENOE_III-2026.pdf#view=FitH"></iframe></div>
+<article class="doc reveal inegi"><div class="doc-top"><div class="doc-ic" aria-hidden="true">PDF</div><div><h3>ENOE. Presentación de resultados ejecutivo, octubre de 2026</h3><p>INEGI (2026a) · PDF, 24 páginas, 2.7 MB</p></div></div><p>Fuente del mapa conceptual, de los ocupados de octubre de 2026 y de los intervalos de confianza de la informalidad por sexo.</p><div class="btns"><button class="btn main" type="button" data-view="v-inegi-2026a" aria-expanded="false" aria-controls="v-inegi-2026a">Ver aquí</button><a class="btn" href="documentos/INEGI_2026a_ENOE_Presentacion_ejecutiva_octubre_2026.pdf" target="_blank" rel="noopener">Abrir en otra pestaña</a><a class="btn" href="documentos/INEGI_2026a_ENOE_Presentacion_ejecutiva_octubre_2026.pdf" download>Descargar</a><a class="btn" href="https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/enoe_presentacion_ejecutiva_1026.pdf" target="_blank" rel="noopener">Fuente original (INEGI)</a></div></article><div class="viewer" id="v-inegi-2026a" hidden><div class="viewer-bar"><span>ENOE. Presentación de resultados ejecutivo, octubre de 2026</span><button class="btn" type="button" data-close="v-inegi-2026a">Cerrar</button></div><p class="mobile-hint">Si el PDF no se muestra en tu celular, usa «Abrir en otra pestaña».</p><iframe title="ENOE. Presentación de resultados ejecutivo, octubre de 2026" data-src="documentos/INEGI_2026a_ENOE_Presentacion_ejecutiva_octubre_2026.pdf#view=FitH"></iframe></div>
+<article class="doc reveal inegi"><div class="doc-top"><div class="doc-ic" aria-hidden="true">PDF</div><div><h3>Encuesta Nacional de Ocupación y Empleo: diseño conceptual</h3><p>INEGI (2022) · PDF, 26 páginas, 1.3 MB</p></div></div><p>Fuente de las definiciones del marco conceptual: población de 15 años y más, PEA, ocupados y sector informal.</p><div class="btns"><button class="btn main" type="button" data-view="v-inegi-2022" aria-expanded="false" aria-controls="v-inegi-2022">Ver aquí</button><a class="btn" href="documentos/INEGI_2022_ENOE_N_Diseno_conceptual.pdf" target="_blank" rel="noopener">Abrir en otra pestaña</a><a class="btn" href="documentos/INEGI_2022_ENOE_N_Diseno_conceptual.pdf" download>Descargar</a><a class="btn" href="https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/enoe_n_diseno_conceptual.pdf" target="_blank" rel="noopener">Fuente original (INEGI)</a></div></article><div class="viewer" id="v-inegi-2022" hidden><div class="viewer-bar"><span>Encuesta Nacional de Ocupación y Empleo: diseño conceptual</span><button class="btn" type="button" data-close="v-inegi-2022">Cerrar</button></div><p class="mobile-hint">Si el PDF no se muestra en tu celular, usa «Abrir en otra pestaña».</p><iframe title="Encuesta Nacional de Ocupación y Empleo: diseño conceptual" data-src="documentos/INEGI_2022_ENOE_N_Diseno_conceptual.pdf#view=FitH"></iframe></div>
+<div class="doc-link reveal"><span><strong>Cuestionario de Ocupación y Empleo (ampliado)</strong> · INEGI · base de las preguntas del cuestionario</span><a class="btn" href="https://inegi.org.mx/contenidos/programas/enoe/15ymas/doc/c_amp_v6.pdf" target="_blank" rel="noopener">Abrir en INEGI</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Elaborado por Ana Valeria Ornelas Cruces · Datos: INEGI, Encuesta Nacional de Ocupación y Empleo (ENOE).</span>
+    <span>Monitos y animaciones hechos en código.</span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.replace('no-js','js');
+(function(){
+  var hasIO = 'IntersectionObserver' in window;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasIO;
+  function animateCount(el){
+    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
+    if (reduce) { el.textContent = target.toFixed(dec); return; }
+    var t0 = null, dur = 1400;
+    function step(t){ if(!t0) t0 = t; var k = Math.min(1, (t - t0) / dur); var e = 1 - Math.pow(1 - k, 3);
+      el.textContent = (target * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var person = function(fill, stroke){ return '<svg viewBox="0 0 20 30" aria-hidden="true"><g class="pp" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1"><circle cx="10" cy="6" r="4.6"/><path d="M3 28.5V17a7 7 0 0 1 14 0v11.5z"/></g></svg>'; };
+  var waffle = document.getElementById('waffle');
+  for (var i = 0; i < 100; i++) { var d = document.createElement('div'); d.innerHTML = person('#AADFC5', '#7DBEA0'); waffle.appendChild(d); }
+  var cells = Array.prototype.slice.call(waffle.children), wCount = document.getElementById('waffle-count'), wDone = false;
+  function runWaffle(){
+    if (wDone) return; wDone = true;
+    if (reduce) { for (var j = 0; j < 55; j++) cells[j].querySelector('.pp').classList.add('on'); wCount.textContent = '55'; return; }
+    var k = 0, timer = setInterval(function(){
+      if (k >= 55) { clearInterval(timer); return; }
+      cells[k].querySelector('.pp').classList.add('on');
+      k++; wCount.textContent = String(k);
+    }, 40);
+  }
+  if (!hasIO) { document.documentElement.classList.replace('js','no-js'); runWaffle(); }
+  else {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target; el.classList.add('visible');
+      if (el.id === 'waffle-box') runWaffle();
+      el.querySelectorAll('[data-count]').forEach(animateCount);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal, .checks li, .stats').forEach(function(el){ io.observe(el); });
+  var nav = document.querySelector('nav.menu'), links = nav.querySelectorAll('a'), secs = [];
+  links.forEach(function(a){ var s = document.querySelector(a.getAttribute('href')); if (s) secs.push([a, s]); });
+  var navIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { links.forEach(function(l){ l.classList.remove('on'); });
+      secs.forEach(function(p){ if (p[1] === en.target) { p[0].classList.add('on');
+        if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = p[0].offsetLeft - nav.offsetLeft - (nav.clientWidth - p[0].offsetWidth) / 2; } }); } });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(function(p){ navIo.observe(p[1]); });
+  }
+  document.querySelectorAll('[data-view]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = document.getElementById(btn.dataset.view), f = v.querySelector('iframe');
+      var open = v.hasAttribute('hidden');
+      document.querySelectorAll('.viewer').forEach(function(o){ o.setAttribute('hidden', ''); });
+      document.querySelectorAll('[data-view]').forEach(function(b){ b.setAttribute('aria-expanded', 'false'); b.textContent = 'Ver aquí'; });
+      if (open) { if (!f.getAttribute('src')) f.setAttribute('src', f.dataset.src); v.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Ocultar'; v.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); }
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', function(){ var v = document.getElementById(b.dataset.close); v.setAttribute('hidden', ''); var t = document.querySelector('[data-view="' + b.dataset.close + '"]'); if (t) { t.setAttribute('aria-expanded', 'false'); t.textContent = 'Ver aquí'; t.focus(); } }); });
+})();
+</script>
+</body>
+</html>
